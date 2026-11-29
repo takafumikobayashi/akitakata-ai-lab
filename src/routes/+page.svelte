@@ -489,7 +489,7 @@
 				</h2>
 				<p class="sec-aside" data-reveal="100">
 					あきたかたAI
-					Labを始めるにあたってまとめた企画案と、第1回のチラシです。矢印キーやスワイプでめくれます。
+					Labを始めるにあたってまとめた企画案と、第2回・第1回のチラシです。矢印キーやスワイプでめくれます。
 				</p>
 			</div>
 			<div class="deck-tabs" role="tablist" aria-label="資料の切り替え" data-reveal>
