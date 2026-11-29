@@ -390,13 +390,18 @@ export const decks: { id: string; label: string; title: string; ratio: string; s
 		{
 			id: 'flyer',
 			label: 'チラシ',
-			title: '第1回 体験ワークショップのチラシ',
+			title: 'あきたかたAI Labのチラシ（第2回・第1回）',
 			ratio: '1054 / 1492',
 			slides: [
 				{
+					src: '/images/flyer/flyer-02.webp',
+					thumb: '/images/flyer/flyer-02-thumb.webp',
+					alt: '第2回のチラシ：「これ、AIでできる？」をみんなで試してみる日。12月20日（日）14:00〜17:00（開場13:45）、安芸高田市民文化センター 研修室402。定員10名程度（先着順）、参加費は実費精算、持ち物はノートパソコン（推奨・スマートフォンでも参加可）。申込と公式サイトのQRコード付き'
+				},
+				{
 					src: '/images/flyer/flyer-back.webp',
 					thumb: '/images/flyer/flyer-back-thumb.webp',
-					alt: 'チラシ裏面：はじめまして。あきたかたAI Labを始めます。主催者紹介、なぜあきたかたでAI Labか、大切にしたいこと、一緒にやってみたいことの例、こんな人におすすめ'
+					alt: '第1回のチラシ（裏面）：はじめまして。あきたかたAI Labを始めます。主催者紹介、なぜあきたかたでAI Labか、大切にしたいこと、一緒にやってみたいことの例、こんな人におすすめ'
 				}
 			]
 		}
