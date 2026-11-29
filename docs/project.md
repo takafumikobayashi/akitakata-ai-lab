@@ -67,7 +67,7 @@ MVPでは公開実績を捏造せず、開催前のLab LogとKnowledgeは「こ�
 7. (05) 主催者: 顔写真（`organizer.webp`）、小林崇文の経験、主な活動、個人活動であること
 8. (06) 資料: コンセプトスライド（企画案PDF全12枚のうち、運営者向けの相談内容だった10・11枚目を除く10枚）とチラシ（表・裏）を、タブで切り替えるスライドビューアー（`SlideViewer.svelte`）で表示。←→キー、スワイプ、クリック、サムネイル、全画面に対応。スライドの一覧と代替テキストは`src/lib/data/site.ts`の`decks`で管理
 9. (07) 関連リンク: 主催者のサイトなどをOGP画像付きのカードで紹介。`src/lib/data/site.ts`の`relatedLinks`に追加し、OGP画像は`static/images/links/`にWebPで保存
-10. (08) コミュニティ: Discordサーバー（申請制）の紹介。用途4つと参加申請ボタン。リンクと用途は`src/lib/data/site.ts`の`discord`で管理し、アイコンは`social-icons.ts`の`Discord`（Simple Icons, CC0）。ヘッダーのナビとフッターからもリンク
+10. (08) コミュニティ: Discordサーバー（申請制）の紹介。用途4つと参加申請ボタン。リンクと用途は`src/lib/data/site.ts`の`discord`で管理し、アイコンは`social-icons.ts`の`Discord`（Simple Icons, CC0）。ヘッダーのナビとフッターからもリンク。その下に「活動のようすは、SNSでも。」として、LabのInstagram・Facebookページをカードで紹介（`site.ts`の`labSocialLinks`。主催者プロフィールのアイコンとフッターにも同じリンクを表示し、プロフィールでは続けて主催者個人のX・LinkedIn・GitHub（`organizerLinks`）も並べる）
 11. Lab Log / Knowledge: 開催後に記録を始めることを1段で案内
 12. 参加CTA: 「あなたなら、AIで何をやってみたいですか？」と、木造校舎の水彩スケッチ（`school-sketch-*.webp`）
 
