@@ -77,26 +77,35 @@ export type LabEvent =
 const defineEvent = (e: LabEvent): LabEvent => e;
 
 export const event = defineEvent({
-	status: 'planning',
+	status: 'open',
 	number: '02',
-	note: '内容と申込方法は、決まり次第このサイトとDiscordでお知らせします。',
-	schedule: {
-		date: '2026年12月20日（日）',
-		isoDate: '2026-12-20',
-		year: '2026',
-		monthDay: '12.20',
-		weekday: 'SUN',
-		startTime: '14:00',
-		endTime: '17:00',
-		...venues.bunkaCenter402
-	},
-	// 第1回の振り返りで出た「次にやってみたいこと」など。空の間は表示しない
-	themes: [
+	format: '体験ワークショップ',
+	title: 'AIって、どんなことができるの？',
+	date: '2026年12月20日（日）',
+	isoDate: '2026-12-20',
+	year: '2026',
+	monthDay: '12.20',
+	weekday: 'SUN',
+	startTime: '14:00',
+	endTime: '17:00',
+	cleanup: '17:00完全撤収予定',
+	...venues.bunkaCenter402,
+	capacity: '10名程度（先着順）',
+	fee: '一般 1,000円まで ／ 学生 無料〜500円まで',
+	feeNote: '会場代・備品・飲み物代等の実費精算となります。',
+	audience: '年齢・職業・AI経験 不問',
+	bring: 'ノートパソコン（推奨）',
+	bringNote:
+		'スマートフォンでも参加できますが、パソコンがあるとより楽しめます。会場ではWi-Fiを用意しています。',
+	deadline: '2026年12月19日（土）',
+	// 第1回の振り返りで出た「次にやってみたいこと」から
+	program: [
 		'地域イベントの広報を、紙とWebの両方で',
 		'ファッション以外のジャンルのデザイン',
 		'組み合わせて良いものを作るコツの共有',
 		'「AIでこんなこともできる」のアイデア集め'
-	]
+	],
+	registrationUrl: 'https://forms.gle/N3mpv5fi39ty3J6o8'
 });
 
 // これまでに開催した回（新しい順）
@@ -270,10 +279,29 @@ export const eventBadge = {
 			: { open: '参加受付中', closed: '受付終了' }[event.status]
 };
 
+// LabのSNS（Instagram・Facebookページ）。主催者プロフィール・コミュニティ欄・フッターに出す。
+// url が空のものはページに表示しない
+export const labSocialLinks = [
+	{
+		label: 'Instagram',
+		name: 'Instagram',
+		handle: '@ailab.akitaka.note',
+		url: 'https://www.instagram.com/ailab.akitaka.note/',
+		body: '当日のようすや、AIでつくってみたものを写真で。'
+	},
+	{
+		label: 'Facebook',
+		name: 'Facebookページ',
+		handle: '@ailab.akitaka.note',
+		url: 'https://www.facebook.com/ailab.akitaka.note/',
+		body: '開催のお知らせや、活動の記録をお届けします。'
+	}
+].filter((link) => link.url);
+
+// 主催者個人のSNS。プロフィール欄にだけ、LabのSNSの後ろに並べる
 export const organizerLinks = [
 	{ label: 'X', url: 'https://x.com/kobatch_tk' },
 	{ label: 'LinkedIn', url: 'https://www.linkedin.com/in/tariki-code/' },
-	{ label: 'note', url: 'https://note.com/vertrek_kobatch' },
 	{ label: 'GitHub', url: 'https://github.com/takafumikobayashi' }
 ].filter((link) => link.url);
 

@@ -1,13 +1,20 @@
 <script lang="ts">
-	import { discord, organizerLinks } from '#lib/data/site.js';
+	import { discord, labSocialLinks, organizerLinks } from '#lib/data/site.js';
 	import { socialIcons } from '#lib/data/social-icons.js';
 
-	// community: Labの Discord（申請制）も並べる。主催者個人のSNSではないため rel="me" は付けない
-	let { class: className = '', community = false }: { class?: string; community?: boolean } =
-		$props();
+	// organizer: 主催者個人のSNS（X・LinkedIn・GitHub）も並べる。本人のアカウントなので rel="me" を付ける
+	// community: Labの Discord（申請制）も並べる
+	let {
+		class: className = '',
+		organizer = false,
+		community = false
+	}: { class?: string; organizer?: boolean; community?: boolean } = $props();
 
 	const links = $derived([
-		...organizerLinks.map((link) => ({ ...link, name: link.label, rel: 'me' })),
+		...labSocialLinks.map((link) => ({ ...link, name: `あきたかたAI Labの${link.name}`, rel: '' })),
+		...(organizer
+			? organizerLinks.map((link) => ({ ...link, name: `小林崇文の${link.label}`, rel: 'me' }))
+			: []),
 		...(community
 			? [{ label: 'Discord', name: 'Discordコミュニティ（申請制）', url: discord.url, rel: '' }]
 			: [])
@@ -17,7 +24,7 @@
 {#if links.length}
 	<ul
 		class={['social-links', className]}
-		aria-label={community ? '小林崇文のSNSとLabのDiscord' : '小林崇文のSNS'}
+		aria-label={organizer ? 'あきたかたAI Labと小林崇文のSNS' : 'あきたかたAI LabのSNS'}
 	>
 		{#each links as link (link.label)}
 			{@const icon = socialIcons[link.label]}

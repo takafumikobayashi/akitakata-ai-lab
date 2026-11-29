@@ -14,6 +14,7 @@
 		eventBadge,
 		eventOrdinal,
 		ideas,
+		labSocialLinks,
 		organizerHistory,
 		pastEvents,
 		relatedLinks,
@@ -336,7 +337,13 @@
 							</div>
 							<div>
 								<dt>対象</dt>
-								<dd>{event.audience}<small>どなたでも参加できます。</small></dd>
+								<dd>
+									{event.audience}<small
+										>どなたでも参加できます。<span class="underline-yellow"
+											>見学だけでも大歓迎です。</span
+										></small
+									>
+								</dd>
 							</div>
 							<div>
 								<dt>持ち物</dt>
@@ -445,7 +452,7 @@
 						小林 崇文<small>こばやし たかふみ</small>
 					</h2>
 					<p class="profile-role">あきたかたAI Lab 主催</p>
-					<SocialLinks class="profile-links" />
+					<SocialLinks class="profile-links" organizer />
 					<div class="body-copy">
 						<p>
 							これまで民間企業でのIT・デジタル分野の仕事や、国の行政機関でのプロジェクト推進に携わってきました。個人でもNPOなどのIT活用支援を行ってきました。2026年3月から安芸高田市に単身赴任し、この町でのご縁をきっかけに、このLabを始めます。
@@ -545,7 +552,7 @@
 	<section id="community" class="section section-tint" aria-labelledby="community-title">
 		<div class="container">
 			<div class="sec-head" data-reveal>
-				<p class="sec-label">COMMUNITY<span>Discordコミュニティ</span></p>
+				<p class="sec-label">COMMUNITY<span>コミュニティ・SNS</span></p>
 			</div>
 			<div class="community-grid">
 				<div class="community-main">
@@ -592,6 +599,44 @@
 					{/each}
 				</ol>
 			</div>
+			{#if labSocialLinks.length}
+				<section class="follow" aria-labelledby="follow-title">
+					<div class="follow-head" data-reveal>
+						<p class="follow-kicker">FOLLOW US</p>
+						<h3 id="follow-title">活動のようすは、SNSでも。</h3>
+						<p>
+							Discordに参加していなくても、InstagramとFacebookページで、Labのお知らせや当日のようすを見られます。フォローして、気軽にのぞいてみてください。
+						</p>
+					</div>
+					<ul class="follow-cards">
+						{#each labSocialLinks as link, i (link.label)}
+							{@const icon = socialIcons[link.label]}
+							<li data-reveal={80 + i * 80}>
+								<a
+									class="follow-card follow-card-{link.label.toLowerCase()}"
+									href={link.url}
+									target="_blank"
+									rel="external noopener noreferrer"
+								>
+									<span class="follow-icon" aria-hidden="true">
+										<svg viewBox={icon.viewBox}>
+											{#each icon.paths as d (d)}
+												<path {d} />
+											{/each}
+										</svg>
+									</span>
+									<span class="follow-text">
+										<strong>{link.name}</strong>
+										<span class="follow-handle">{link.handle}</span>
+										<span class="follow-body">{link.body}</span>
+									</span>
+									<span class="follow-go">フォローする <span aria-hidden="true">↗</span></span>
+								</a>
+							</li>
+						{/each}
+					</ul>
+				</section>
+			{/if}
 		</div>
 	</section>
 
@@ -640,7 +685,8 @@
 				あなたなら、AIで<br /><span class="marker">何をやってみたい</span>ですか？
 			</h2>
 			<p class="join-lead" data-reveal="160">
-				「ちょっと気になる」くらいからで大丈夫。<br />{event.status === 'planning'
+				「ちょっと気になる」くらいからで大丈夫。見学だけでも大歓迎です。<br />{event.status ===
+				'planning'
 					? '次のLab'
 					: `${eventOrdinal(event.number)}のLab`}で、一緒に話してみませんか。
 			</p>
