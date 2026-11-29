@@ -1,6 +1,9 @@
 // 公開サイトのオリジン。当日ページのQRコードでUTMを付けるかどうかの判定に使う
 export const siteOrigin = 'https://ailab.akitaka-note.jp';
 
+// お問い合わせ先のメールアドレス。フッターのアイコンと次回の案内に出す
+export const contactEmail = 'ailab.akitaka.note@gmail.com';
+
 // Google Analytics 4 の測定ID（例: 'G-XXXXXXXXXX'）。空欄の間は読み込まない
 export const gaMeasurementId = 'G-JGJQ2QH7JC';
 

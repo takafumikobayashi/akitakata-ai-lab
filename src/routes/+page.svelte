@@ -9,6 +9,7 @@
 	import {
 		decks,
 		discord,
+		contactEmail,
 		cta,
 		event,
 		eventBadge,
@@ -363,6 +364,9 @@
 							>
 								参加を申し込む（Googleフォーム） <span aria-hidden="true">↗</span>
 							</a>
+							<p class="event-contact">
+								ご不明な点は <a href="mailto:{contactEmail}">{contactEmail}</a> までお気軽にどうぞ。
+							</p>
 						{:else}
 							<p class="event-closed">申込の受付は終了しました。</p>
 						{/if}

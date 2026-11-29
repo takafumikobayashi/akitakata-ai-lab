@@ -1483,6 +1483,20 @@ p {
 	letter-spacing: 0.02em;
 }
 
+.event-contact {
+	margin: 1rem 0 0;
+	color: #a9afb9;
+	font-size: 0.875rem;
+	line-height: 1.8;
+}
+.event-contact a {
+	color: #fff;
+	text-decoration: underline;
+	text-decoration-color: var(--yellow);
+	text-underline-offset: 0.25em;
+	overflow-wrap: anywhere;
+}
+
 /* ---------- Community (Discord) ---------- */
 .community-grid {
 	display: grid;
