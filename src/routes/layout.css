@@ -399,6 +399,13 @@ p {
 	-webkit-box-decoration-break: clone;
 	box-decoration-break: clone;
 }
+/* 濃い背景の上で文字を読みやすく保ったまま強調する、黄色の下線 */
+.underline-yellow {
+	text-decoration: underline;
+	text-decoration-color: var(--yellow);
+	text-decoration-thickness: 2px;
+	text-underline-offset: 0.3em;
+}
 .split {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);

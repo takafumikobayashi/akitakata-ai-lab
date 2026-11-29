@@ -337,7 +337,13 @@
 							</div>
 							<div>
 								<dt>対象</dt>
-								<dd>{event.audience}<small>どなたでも参加できます。</small></dd>
+								<dd>
+									{event.audience}<small
+										>どなたでも参加できます。<span class="underline-yellow"
+											>見学だけでも大歓迎です。</span
+										></small
+									>
+								</dd>
 							</div>
 							<div>
 								<dt>持ち物</dt>
@@ -679,7 +685,8 @@
 				あなたなら、AIで<br /><span class="marker">何をやってみたい</span>ですか？
 			</h2>
 			<p class="join-lead" data-reveal="160">
-				「ちょっと気になる」くらいからで大丈夫。<br />{event.status === 'planning'
+				「ちょっと気になる」くらいからで大丈夫。見学だけでも大歓迎です。<br />{event.status ===
+				'planning'
 					? '次のLab'
 					: `${eventOrdinal(event.number)}のLab`}で、一緒に話してみませんか。
 			</p>
