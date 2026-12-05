@@ -400,6 +400,25 @@
 					</article>
 				{/each}
 			</div>
+			<!-- その先の構想アイデア。ヘッダーのメニューは増やさず、ここと資料欄から特設ページへ案内する -->
+			<a class="project-teaser" href={resolve('/memory')} data-reveal>
+				<img
+					src="/images/slides/memory-01-960.webp"
+					width="960"
+					height="536"
+					alt=""
+					loading="lazy"
+				/>
+				<span class="project-teaser-body">
+					<span class="project-teaser-kicker">PROJECT IDEA<span>その先に考えていること</span></span>
+					<strong>AIで残す、安芸高田の記憶</strong>
+					<span class="project-teaser-text"
+						>昔の話を聞く。AIで描く。みんなで未来に残す。地域の思い出話を、世代を越えてマンガや短い動画にする構想です。</span
+					>
+					<span class="project-teaser-link">特設ページを見る <span aria-hidden="true">→</span></span
+					>
+				</span>
+			</a>
 		</div>
 	</section>
 
@@ -515,6 +534,13 @@
 					<SlideViewer slides={deck.slides} ratio={deck.ratio} title={deck.title} />
 				{/key}
 			</div>
+			{#if deck.id === 'memory'}
+				<p class="deck-more">
+					<a class="line-link" href={resolve('/memory')}
+						>この構想を特設ページで読む <span aria-hidden="true">→</span></a
+					>
+				</p>
+			{/if}
 		</div>
 	</section>
 

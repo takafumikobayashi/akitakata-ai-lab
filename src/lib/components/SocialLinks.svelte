@@ -43,6 +43,8 @@
 			<!-- メールはメールソフトを開くだけなので、新しいタブにはしない -->
 			{@const isMail = link.url.startsWith('mailto:')}
 			<li>
+				<!-- 外部サイトと mailto だけなので resolve() は不要 -->
+				<!-- eslint-disable svelte/no-navigation-without-resolve -->
 				<a
 					href={link.url}
 					target={isMail ? undefined : '_blank'}
@@ -60,6 +62,7 @@
 						{/each}
 					</svg>
 				</a>
+				<!-- eslint-enable svelte/no-navigation-without-resolve -->
 			</li>
 		{/each}
 	</ul>
