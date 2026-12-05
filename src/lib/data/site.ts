@@ -1,4 +1,4 @@
-// 公開サイトのオリジン。当日ページのQRコードでUTMを付けるかどうかの判定に使う
+// 公開サイトのオリジン。当日ページのQRコードでUTMを付けるかどうかの判定と、プリレンダー時の page.url.origin（vite.config.ts）に使う
 export const siteOrigin = 'https://ailab.akitaka-note.jp';
 
 // お問い合わせ先のメールアドレス。フッターのアイコンと次回の案内に出す
