@@ -2,7 +2,8 @@
 	import { contactEmail, discord, labSocialLinks, organizerLinks } from '#lib/data/site.js';
 	import { socialIcons } from '#lib/data/social-icons.js';
 
-	// organizer: 主催者個人のSNS（X・LinkedIn・GitHub）も並べる。本人のアカウントなので rel="me" を付ける
+	// organizer: 主催者個人のSNS（X・LinkedIn・GitHub）だけを並べる。本人のアカウントなので rel="me" を付ける。
+	//   LabのInstagram・Facebookはプロフィールのすぐ下のSNSカードで目立たせているので、ここでは出さない
 	// community: Labの Discord（申請制）と、お問い合わせのメールも並べる
 	let {
 		class: className = '',
@@ -11,10 +12,13 @@
 	}: { class?: string; organizer?: boolean; community?: boolean } = $props();
 
 	const links = $derived([
-		...labSocialLinks.map((link) => ({ ...link, name: `あきたかたAI Labの${link.name}`, rel: '' })),
 		...(organizer
 			? organizerLinks.map((link) => ({ ...link, name: `小林崇文の${link.label}`, rel: 'me' }))
-			: []),
+			: labSocialLinks.map((link) => ({
+					...link,
+					name: `あきたかたAI Labの${link.name}`,
+					rel: ''
+				}))),
 		...(community
 			? [
 					{ label: 'Discord', name: 'Discordコミュニティ（申請制）', url: discord.url, rel: '' },
@@ -33,7 +37,7 @@
 	<ul
 		class={['social-links', className]}
 		aria-label={organizer
-			? 'あきたかたAI Labと小林崇文のSNS'
+			? '小林崇文のSNS'
 			: community
 				? 'あきたかたAI LabのSNSとお問い合わせ'
 				: 'あきたかたAI LabのSNS'}
