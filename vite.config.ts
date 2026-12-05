@@ -4,6 +4,7 @@ import adapter from '@sveltejs/adapter-cloudflare';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
 import { rehypeTimetable } from './src/lib/markdown/timetable.js';
+import { siteOrigin } from './src/lib/data/site.js';
 
 export default defineConfig({
 	plugins: [
@@ -19,6 +20,9 @@ export default defineConfig({
 			// If your environment is not supported, or you settled on a specific environment, switch out the adapter.
 			// See https://svelte.dev/docs/kit/adapters for more information about adapters.
 			adapter: adapter(),
+			// プリレンダーするページ（/day, /log, /memory）の page.url.origin を公開ドメインにする。
+			// 指定しないと http://sveltekit-prerender になり、og:url や og:image が壊れる
+			paths: { origin: siteOrigin },
 			preprocess: [mdsvex({ extensions: ['.svx', '.md'], rehypePlugins: [rehypeTimetable] })],
 			extensions: ['.svelte', '.svx', '.md']
 		})
