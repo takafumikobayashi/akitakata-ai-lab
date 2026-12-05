@@ -5,6 +5,9 @@
 
 	let index = $state(0);
 	let isFullscreen = $state(false);
+	// iPhone の Safari（と同じエンジンの iPhone 版 Chrome）は、動画以外の全画面表示（Fullscreen API）に
+	// 対応していない。その場合は CSS で画面いっぱいに広げる「疑似全画面」に切り替える
+	let isPseudoFullscreen = $state(false);
 	let root = $state<HTMLElement>();
 	let thumbStrip = $state<HTMLElement>();
 	let pointerStartX: number | null = null;
@@ -37,6 +40,7 @@
 			Home: () => go(0),
 			End: () => go(total - 1)
 		};
+		if (isPseudoFullscreen) actions.Escape = () => (isPseudoFullscreen = false);
 		const action = actions[event.key];
 		if (!action) return;
 		event.preventDefault();
@@ -61,9 +65,28 @@
 	}
 
 	function toggleFullscreen() {
-		if (document.fullscreenElement) document.exitFullscreen();
-		else root?.requestFullscreen?.();
+		if (document.fullscreenElement) {
+			document.exitFullscreen();
+		} else if (isPseudoFullscreen) {
+			isPseudoFullscreen = false;
+		} else if (root?.requestFullscreen && document.fullscreenEnabled) {
+			root.requestFullscreen().catch(() => (isPseudoFullscreen = true));
+		} else {
+			isPseudoFullscreen = true;
+		}
 	}
+
+	// 疑似全画面のあいだは、後ろのページがスクロールしないようにする
+	$effect(() => {
+		if (!isPseudoFullscreen) return;
+		const html = document.documentElement;
+		const previous = html.style.overflow;
+		html.style.overflow = 'hidden';
+		root?.focus();
+		return () => {
+			html.style.overflow = previous;
+		};
+	});
 </script>
 
 <svelte:document onfullscreenchange={() => (isFullscreen = document.fullscreenElement === root)} />
@@ -72,7 +95,8 @@
 <!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions -->
 <section
 	class="viewer"
-	class:is-fullscreen={isFullscreen}
+	class:is-fullscreen={isFullscreen || isPseudoFullscreen}
+	class:is-pseudo-fullscreen={isPseudoFullscreen}
 	bind:this={root}
 	style:--ratio={ratio}
 	aria-roledescription="スライド"
@@ -135,9 +159,9 @@
 			type="button"
 			class="viewer-btn viewer-btn-wide"
 			onclick={toggleFullscreen}
-			aria-pressed={isFullscreen}
+			aria-pressed={isFullscreen || isPseudoFullscreen}
 		>
-			{isFullscreen ? '閉じる' : '全画面'}
+			{isFullscreen || isPseudoFullscreen ? '閉じる' : '全画面'}
 		</button>
 	</div>
 

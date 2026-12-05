@@ -1251,6 +1251,17 @@ p {
 }
 .viewer.is-fullscreen .viewer-frame {
 	width: min(100%, calc((100vh - 8rem) * (var(--ratio))));
+	width: min(100%, calc((100dvh - 8rem) * (var(--ratio))));
+}
+/* Fullscreen API が使えない端末（iPhone）向けの疑似全画面 */
+.viewer.is-pseudo-fullscreen {
+	position: fixed;
+	inset: 0;
+	z-index: 1000;
+	height: 100dvh;
+	padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+		env(safe-area-inset-left);
+	overscroll-behavior: contain;
 }
 .viewer.is-fullscreen .viewer-thumbs {
 	display: none;
