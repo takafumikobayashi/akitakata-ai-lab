@@ -108,7 +108,8 @@ export const event = defineEvent({
 		'組み合わせて良いものを作るコツの共有',
 		'「AIでこんなこともできる」のアイデア集め'
 	],
-	registrationUrl: 'https://forms.gle/N3mpv5fi39ty3J6o8'
+	registrationUrl: 'https://forms.gle/N3mpv5fi39ty3J6o8',
+	hasDayPage: true
 });
 
 // これまでに開催した回（新しい順）
